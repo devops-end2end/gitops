@@ -1,0 +1,31 @@
+# ── Controller ────────────────────────────────────────────────────────────────
+controller:
+  # Chart default is 2; lowered to 1 for EKS-A resource conservation
+  replicas: 1
+
+  resources:
+    requests:
+      cpu: "100m"
+      memory: "128Mi"
+    limits:
+      cpu: "500m"
+      memory: "512Mi"
+
+# ── Dashboard ─────────────────────────────────────────────────────────────────
+dashboard:
+  enabled: true
+
+  # REQUIRED since app v1.10.1 (chart 2.43.7): the dashboard now binds to
+  # 127.0.0.1 by default. The Kubernetes Service cannot reach the pod unless
+  # address is explicitly set to 0.0.0.0.
+  address: "0.0.0.0"
+
+  replicas: 1
+
+  resources:
+    requests:
+      cpu: "50m"
+      memory: "64Mi"
+    limits:
+      cpu: "100m"
+      memory: "128Mi"

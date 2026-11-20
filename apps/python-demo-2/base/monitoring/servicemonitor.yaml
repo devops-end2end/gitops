@@ -1,0 +1,14 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: python-demo-2-monitor
+  labels:
+    app: python-demo-2
+spec:
+  selector:
+    matchLabels:
+      app: python-demo-2
+  endpoints:
+    - port: metrics
+      interval: 15s
+      path: /metrics

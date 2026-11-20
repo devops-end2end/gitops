@@ -1,0 +1,24 @@
+global:
+  domain: argocd.example.com
+
+server:
+  autoscaling:
+    enabled: true
+    minReplicas: 2
+  ingress:
+    enabled: false # Set to true if managing Ingress via Helm values
+  insecure: true
+
+# Enable dedicated account for GitHub Actions CLI access
+configs:
+  params:
+    server.insecure: "true"
+  cm:
+    accounts.github-actions: apiKey
+    kustomize.buildOptions: "--enable-helm"
+  rbac:
+    policy.csv: |
+      p, role:github-actions-role, applications, *, */*, allow
+      p, role:github-actions-role, applicationsets, *, */*, allow
+      p, role:github-actions-role, projects, get, default, allow
+      g, github-actions, role:github-actions-role

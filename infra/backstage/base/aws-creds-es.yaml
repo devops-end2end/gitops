@@ -1,0 +1,22 @@
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: backstage-aws-creds
+  namespace: backstage
+spec:
+  refreshInterval: "1h" # How often to poll for credential rotations
+  secretStoreRef:
+    name: aws-parameter-store
+    kind: ClusterSecretStore
+  target:
+    name: aws-creds # The name of the native K8s Secret Crossplane uses
+    creationPolicy: Owner
+    template:
+      type: Opaque
+      data:
+        access-key-id: "{{ (fromJson .raw_value).aws_access_key_id }}"
+        secret-access-key: "{{ (fromJson .raw_value).aws_secret_access_key }}"
+  data:
+    - secretKey: raw_value
+      remoteRef:
+        key: /lab1/home1/backstage/aws-creds

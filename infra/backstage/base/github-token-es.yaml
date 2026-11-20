@@ -1,0 +1,21 @@
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: github-token-es
+  namespace: backstage
+spec:
+  refreshInterval: 1h
+  secretStoreRef:
+    name: aws-parameter-store
+    kind: ClusterSecretStore
+  target:
+    name: github-token-es
+    creationPolicy: Owner
+    template:
+      type: Opaque
+      data:
+        token: "{{ .raw_value }}"
+  data:
+    - secretKey: raw_value
+      remoteRef:
+        key: /lab1/home1/backstage/github_api

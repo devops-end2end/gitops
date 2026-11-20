@@ -1,0 +1,39 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: python-demo-2-runtime-dashboard
+  labels:
+    grafana_dashboard: "1"
+data:
+  python-demo-2-slo-runtime.json: |
+    {
+      "annotations": {
+        "list": []
+      },
+      "editable": true,
+      "grafanaVersion": "11.0.0",
+      "title": "python-demo-2 SLO & Request Metrics",
+      "panels": [
+        {
+          "id": 1,
+          "title": "HTTP Request Rate (RPS)",
+          "type": "timeseries",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "targets": [
+            {
+              "expr": "sum(rate(http_requests_total[1m])) by (app, status)",
+              "legendFormat": "{{app}} (status: {{status}})"
+            }
+          ],
+          "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 }
+        }
+      ],
+      "time": {
+        "from": "now-1h",
+        "to": "now"
+      },
+      "refresh": "10s"
+    }

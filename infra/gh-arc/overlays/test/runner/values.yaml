@@ -1,0 +1,20 @@
+# https://github.com/actions/actions-runner-controller/blob/master/charts/gha-runner-scale-set/values.yaml
+
+githubConfigUrl: "https://github.com/devops-end2end"
+githubConfigSecret: github-token
+listenerConfig:
+  scaler:
+    burst: 100
+    qps: 50
+minRunners: 1
+maxRunners: 10
+runnerScaleSetName: "devops-end2end-runners"
+controllerServiceAccount:
+  name: arc-controller-gha-rs-controller
+  namespace: arc-systems
+containerMode:
+  type: "dind"
+template:
+  spec:
+    imagePullSecrets:
+      - name: ecr-docker-secret

@@ -1,0 +1,17 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: backstage
+nameSuffix: -lab1-home1
+
+resources:
+  - deployment.yaml
+  - service.yaml
+  - httproute.yaml
+  - github-token-es.yaml
+  - backend-es.yaml
+  - aws-creds-es.yaml
+
+components:
+  - ../components/postgresql
+  - ../components/k8s-service-account

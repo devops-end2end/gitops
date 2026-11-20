@@ -1,0 +1,17 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - crd-prometheusrules.yaml
+  - crd-servicemonitors.yaml
+  - crd-prometheuses.yaml
+  - crd-podmonitors.yaml
+  - crd-alertmanagers.yaml
+  - crd-alertmanagerconfigs.yaml
+  - crd-scrapeconfigs.yaml
+  - crd-thanosrulers.yaml
+  - crd-probes.yaml
+  - crd-prometheusagents.yaml
+
+commonAnnotations:
+  argocd.argoproj.io/sync-wave: "-5"

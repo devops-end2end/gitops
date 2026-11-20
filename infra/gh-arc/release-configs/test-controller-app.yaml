@@ -1,0 +1,45 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: github-arc-controller
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/devops-end2end/gitops.git
+    targetRevision: HEAD
+    path: infra/gh-arc/overlays/test/controller
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: arc-systems # Explicitly set target namespace for the controller
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true # Bypasses client-side annotation size limits
+      - RespectIgnoreDifferences=true
+  ignoreDifferences:
+    - group: apiextensions.k8s.io
+      kind: CustomResourceDefinition
+      name: autoscalinglisteners.actions.github.com
+      jsonPointers:
+        - /spec
+    - group: apiextensions.k8s.io
+      kind: CustomResourceDefinition
+      name: autoscalingrunnersets.actions.github.com
+      jsonPointers:
+        - /spec
+    - group: apiextensions.k8s.io
+      kind: CustomResourceDefinition
+      name: ephemeralrunners.actions.github.com
+      jsonPointers:
+        - /spec
+    - group: apiextensions.k8s.io
+      kind: CustomResourceDefinition
+      name: ephemeralrunnersets.actions.github.com
+      jsonPointers:
+        - /spec

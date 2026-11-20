@@ -1,0 +1,28 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: crossplane-system
+
+resources:
+  - namespace.yaml
+  - aws-iam-provider.yaml
+  - aws-ssm-provider.yaml
+  - externalsecret.yaml
+  - aws-creds.yaml
+
+helmCharts:
+  - name: crossplane
+    repo: https://charts.crossplane.io/stable
+    version: 1.20.0
+    releaseName: crossplane
+    namespace: crossplane-system
+    valuesInline:
+      args:
+        - --debug
+      resources:
+      limits:
+        cpu: 100m
+        memory: 512Mi
+      requests:
+        cpu: 100m
+        memory: 256Mi

@@ -1,0 +1,21 @@
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: backend-es
+  namespace: backstage
+spec:
+  refreshInterval: 1h
+  secretStoreRef:
+    name: aws-parameter-store
+    kind: ClusterSecretStore
+  target:
+    name: backend-es
+    creationPolicy: Owner
+    template:
+      type: Opaque
+      data:
+        backend_secret: "{{ .raw_value }}"
+  data:
+    - secretKey: raw_value
+      remoteRef:
+        key: /lab1/home1/backstage/backend_secret

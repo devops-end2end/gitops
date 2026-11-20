@@ -1,0 +1,71 @@
+# Google SRE Multi-Window Multi-Burn-Rate Alerting model.
+# SLOs focus on user-impacting behavior over a sliding time window (typically 30 days).
+# The most resilient way to alert on SLO breaches without excessive noise is monitoring the Burn Rate of your error budget
+
+# The Core SLO Formula & Alert Logic
+# 100% Error Budget Consumption over 30 days = steady burn rate of 1.
+# Fast Burn (Critical Alert): Consuming 2% of error budget in 1 hour (Burn Rate =14.4). Requires immediate page.
+# Slow Burn (Warning Alert): Consuming 5% of error budget in 6 hours (Burn Rate =6). Triggers a ticket or notification.
+
+# BurnRate=ErrorRatio/AllowedUnreliability(1-SLO)
+
+# For a 99.9% Availability SLO (AllowedUnreliability=0.001), a $2\%$ error rate over 1 hour yields:
+
+# BurnRate=0.02/0.001=20
+
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: python-demo-2-slo-alerts
+  labels:
+    role: alert-rules
+    app.kubernetes.io/name: python-demo-2
+    gitops.service/golden-path: "true"
+spec:
+  groups:
+    - name: python-demo-2-slo-burn-rates
+      rules:
+        # --- 1. Compute Error Ratios (SLI) ---
+        # 5m HTTP 5xx Ratio
+        - record: job:http_requests_error_ratio:rate5m
+          expr: |
+            sum(rate(http_requests_total{app="python-demo-2", status=~"5.."}[5m]))
+            /
+            sum(rate(http_requests_total{app="python-demo-2"}[5m]))
+
+        # 1h HTTP 5xx Ratio
+        - record: job:http_requests_error_ratio:rate1h
+          expr: |
+            sum(rate(http_requests_total{app="python-demo-2", status=~"5.."}[1h]))
+            /
+            sum(rate(http_requests_total{app="python-demo-2"}[1h]))
+
+        # --- 2. High Burn Rate Alert (Page: 2% budget spent in 1 hour) ---
+        - alert: python-demo-2-SLOErrorBudgetBurnFast
+          expr: |
+            (job:http_requests_error_ratio:rate5m{app="python-demo-2"} > (14.4 * (1 - 0.999)))
+            and
+            (job:http_requests_error_ratio:rate1h{app="python-demo-2"} > (14.4 * (1 - 0.999)))
+          for: 2m
+          labels:
+            severity: critical
+            slo: availability
+            tier: golden-path
+          annotations:
+            summary: "High Error Budget Burn Rate on python-demo-2"
+            description: "python-demo-2 is burning its 30-day availability error budget at 14.4x rate (consuming >2% in 1 hour)."
+            runbook_url: "https://docs.internal/runbooks/slo-burn-rate"
+
+        # --- 3. Slow Burn Rate Alert (Ticket: 5% budget spent in 6 hours) ---
+        - alert: python-demo-2-SLOErrorBudgetBurnSlow
+          expr: |
+            (job:http_requests_error_ratio:rate1h{app="python-demo-2"} > (6 * (1 - 0.999)))
+          for: 15m
+          labels:
+            severity: warning
+            slo: availability
+            tier: golden-path
+          annotations:
+            summary: "Elevated Error Budget Burn Rate on python-demo-2"
+            description: "python-demo-2 is burning its 30-day error budget at 6x rate (consuming >5% in 6 hours)."
+            runbook_url: "https://docs.internal/runbooks/slo-burn-rate"
