@@ -101,18 +101,9 @@ flowchart TD
 
 ```text
 gitops/
-├── apps/                               # Multi-language application microservices
-│   ├── go-app7/                        # Go microservice (base, env, release-configs)
-│   ├── go-app8/
-│   ├── go-app9/
-│   ├── java-app4/                      # Java Spring Boot microservice
-│   ├── nodejs-app1/                    # Node.js microservices
-│   ├── nodejs-app3/
-│   ├── nodejs-app4/
-│   ├── py-app15/                       # Python microservices
-│   ├── py-app16/
-│   └── py-app17/
-├── components/                         # Core platform and cluster infrastructure
+├── apps/                               
+│   ├── some-service/                   # microservices (base, env, release-configs)
+├── infra/                              # Core platform and cluster infrastructure
 │   ├── argo-rollouts/                  # Progressive delivery controller & dashboard
 │   ├── argocd/                         # Argo CD v3 GitOps engine & self-management
 │   ├── backstage/                      # Internal Developer Platform portal & catalog
@@ -125,8 +116,6 @@ gitops/
 │   ├── metrics-server/                 # Resource metrics for HPA & kubectl top
 │   ├── monitoring/                     # kube-prometheus-stack, Alertmanager & Grafana
 │   └── rancher-local-path-provisioner/ # Dynamic local persistent volume storage
-├── demo-app/                           # Sample multi-environment workload
-├── nginx-demo/                         # Reference deployment validating Gateway API
 └── UNLICENSE                           # Public domain license
 ```
 
