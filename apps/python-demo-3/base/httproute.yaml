@@ -1,0 +1,26 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: python-demo-3-route
+  annotations:
+    argocd.argoproj.io/sync-wave: "2"  
+spec:
+  parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: eg
+      namespace: envoy-gateway-system
+      sectionName: http # Change to https to terminate TLS at the gateway
+  hostnames:
+    - "python-demo-3.local"
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /
+      backendRefs:
+        - name: python-demo-3
+          port: 8000
+          group: ""
+          kind: Service
+          weight: 1

@@ -1,0 +1,40 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: python-demo-3-test
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  generators:
+    - list:
+        elements:
+          - cluster: in-cluster
+            url: https://kubernetes.default.svc
+            env: test
+            datacenter: home1
+  template:
+    metadata:
+      name: "python-demo-3-{{env}}-{{datacenter}}"
+      labels:
+        project: python-demo-3
+        env: "{{env}}"
+        datacenter: "{{datacenter}}"
+      annotations:
+        ingress-host: "python-demo-3-{{env}}.{{datacenter}}"
+    spec:
+      project: default
+      source:
+        repoURL: https://github.com/devops-end2end/gitops.git
+        targetRevision: HEAD
+        path: "apps/python-demo-3/env/{{env}}-{{datacenter}}"
+      destination:
+        server: "{{url}}"
+        namespace: "{{env}}"
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+          allowEmpty: true
+        retry:
+          limit: 3
