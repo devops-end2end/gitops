@@ -21,6 +21,25 @@ spec:
     syncOptions:
       - CreateNamespace=true
       - ServerSideApply=true
+      - RespectIgnoreDifferences=true
+  ignoreDifferences:
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: kubeflow-admin
+      jsonPointers:
+        - /rules
+
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: kubeflow-edit
+      jsonPointers:
+        - /rules
+
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: kubeflow-view
+      jsonPointers:
+        - /rules
 ---
 apiVersion: argoproj.io/v1alpha1
 kind: Application
@@ -45,6 +64,18 @@ spec:
     syncOptions:
       - CreateNamespace=true
       - ServerSideApply=true
+      - RespectIgnoreDifferences=true
+  ignoreDifferences:
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: kubeflow-istio-admin
+      jsonPointers:
+        - /rules
+    - group: admissionregistration.k8s.io
+      kind: ValidatingWebhookConfiguration
+      name: istio-validator-istio-system
+      jqPathExpressions:
+        - '.webhooks[] | select(.name == "rev.validation.istio.io").failurePolicy'
 ---
 apiVersion: argoproj.io/v1alpha1
 kind: Application
@@ -69,6 +100,28 @@ spec:
     syncOptions:
       - CreateNamespace=true
       - ServerSideApply=true
+      - RespectIgnoreDifferences=true
+  ignoreDifferences:
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: poddefaults-webhook-kubeflow-poddefaults-admin
+      jsonPointers:
+        - /rules
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: poddefaults-webhook-kubeflow-poddefaults-edit
+      jsonPointers:
+        - /rules
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: kubeflow-pipelines-edit
+      jsonPointers:
+        - /rules
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: kubeflow-pipelines-view
+      jsonPointers:
+        - /rules
 ---
 apiVersion: argoproj.io/v1alpha1
 kind: Application
