@@ -122,6 +122,21 @@ spec:
       name: kubeflow-pipelines-view
       jsonPointers:
         - /rules
+    - group: apiextensions.k8s.io
+      kind: CustomResourceDefinition
+      name: profiles.kubeflow.org
+      jsonPointers:
+        - /spec/preserveUnknownFields
+    - group: admissionregistration.k8s.io
+      kind: ValidatingWebhookConfiguration
+      name: validation.webhook.serving.knative.dev
+      jsonPointers:
+        - /webhooks/0/rules
+    - group: admissionregistration.k8s.io
+      kind: MutatingWebhookConfiguration
+      name: webhook.serving.knative.dev
+      jsonPointers:
+        - /webhooks/0/rules
 ---
 apiVersion: argoproj.io/v1alpha1
 kind: Application
@@ -146,3 +161,35 @@ spec:
     syncOptions:
       - CreateNamespace=true
       - ServerSideApply=true
+      - RespectIgnoreDifferences=true
+  ignoreDifferences:
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: kubeflow-trainer-admin
+      jsonPointers:
+        - /rules
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: kubeflow-kserve-admin
+      jsonPointers:
+        - /rules
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: kubeflow-kserve-admin
+      jsonPointers:
+        - /rules
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: kubeflow-workspaces-edit
+      jsonPointers:
+        - /rules
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: kubeflow-workspaces-admin
+      jsonPointers:
+        - /rules
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: kubeflow-workspaces-view
+      jsonPointers:
+        - /rules
