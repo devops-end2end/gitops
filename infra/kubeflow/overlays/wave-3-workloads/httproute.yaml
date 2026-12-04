@@ -22,3 +22,4 @@ spec:
           kind: Service
           name: istio-ingressgateway
           port: 80
+          weight: 1
