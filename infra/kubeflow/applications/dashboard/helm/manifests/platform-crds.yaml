@@ -5217,6 +5217,7 @@ spec:
     listKind: ProfileList
     plural: profiles
     singular: profile
+  preserveUnknownFields: false
   scope: Cluster
   versions:
     - name: v1
