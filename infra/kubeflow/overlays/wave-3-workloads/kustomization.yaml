@@ -6,3 +6,11 @@ resources:
   - ../../applications/trainer/overlays
   - ../../applications/kserve/kserve
   - ../../applications/kserve/kserve-ui
+  - ../../common/user-namespace/base
+
+patches:
+  - path: namespace-patch.yaml
+    target:
+      version: v1
+      kind: Namespace
+      name: kubeflow-user-example-com
