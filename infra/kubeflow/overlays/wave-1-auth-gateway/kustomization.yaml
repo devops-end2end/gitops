@@ -8,4 +8,5 @@ resources:
   - ../../common/oauth2-proxy/overlays/m2m-dex-only
   - ../../common/istio/kubeflow-istio-resources/base
   - ../../common/dex/overlays/oauth2-proxy
+  - httproute.yaml
   - allow-envoy-to-istio-ingress.yaml

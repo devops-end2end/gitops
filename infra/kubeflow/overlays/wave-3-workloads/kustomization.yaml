@@ -7,7 +7,6 @@ resources:
   - ../../applications/kserve/kserve
   - ../../applications/kserve/kserve-ui
   - ../../common/user-namespace/base
-  - httproute.yaml
 
 patches:
   - path: namespace-patch.yaml
