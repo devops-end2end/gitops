@@ -30,7 +30,7 @@ spec:
             - --artifacts-destination
             - s3://mlflow
             - --allowed-hosts
-            - "mlflow.mlflow.svc.cluster.local,mlflow.kubeflow.local,localhost:*"
+            - "192.168.*,mlflow.mlflow.svc.cluster.local,mlflow.kubeflow.local,mlflow.local,localhost:*"
             - --workers
             - "1"
           ports:
