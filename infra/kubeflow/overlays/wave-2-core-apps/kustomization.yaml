@@ -10,7 +10,8 @@ configMapGenerator:
   - name: kfp-mlflow-plugin-config
     namespace: kubeflow
     files:
-      - config.json=mlflow-plugin-config.yaml
+      - config.json
+
 patches:
   - path: mlflow-plugin-patch.yaml
     target:
