@@ -3,6 +3,6 @@ kind: Kustomization
 
 resources:
   - namespace.yaml
-  - rustfs/application.yaml
+  - rustfs
   - postgres
   - tracking

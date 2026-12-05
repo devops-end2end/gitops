@@ -1,0 +1,45 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - httproute.yaml
+
+helmGlobals:
+  chartHome: charts
+
+helmCharts:
+  - name: rustfs
+    repo: https://charts.rustfs.com
+    version: 1.0.4
+    releaseName: rustfs
+    namespace: mlflow
+    valuesInline:
+      replicaCount: 1
+
+      mode:
+        standalone:
+          enabled: true
+        distributed:
+          enabled: false
+
+      storageclass:
+        name: local-path
+        dataStorageSize: 10Gi
+        logStorageSize: 256Mi
+
+      config:
+        rustfs:
+          obs_log_directory: ""
+
+      secret:
+        existingSecret: rustfs-credentials
+
+      service:
+        type: ClusterIP
+        endpoint:
+          port: 9000
+        console:
+          port: 9001
+
+      ingress:
+        enabled: false
