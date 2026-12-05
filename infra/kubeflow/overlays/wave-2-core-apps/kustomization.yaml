@@ -5,8 +5,12 @@ resources:
   - ../../applications/dashboard/overlays/istio
   - ../../common/knative/knative-serving/overlays/gateways
   - ../../applications/pipeline/overlays
-  - mlflow-plugin-config.yaml
 
+configMapGenerator:
+  - name: kfp-mlflow-plugin-config
+    namespace: kubeflow
+    files:
+      - config.json=mlflow-plugin-config.yaml
 patches:
   - path: mlflow-plugin-patch.yaml
     target:
