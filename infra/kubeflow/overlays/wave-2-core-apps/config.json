@@ -1,4 +1,31 @@
 {
+  "DBConfig": {
+    "MySQLConfig": {
+      "DataSourceName": "",
+      "DBName": "mlpipeline",
+      "GroupConcatMaxLen": "4194304"
+    },
+    "PostgreSQLConfig": {
+      "DBName": "mlpipeline",
+      "ExtraParams": {}
+    },
+    "ConMaxLifeTime": "120s"
+  },
+  "ObjectStoreConfig": {
+    "AccessKey": "minio",
+    "SecretAccessKey": "minio123",
+    "BucketName": "mlpipeline",
+    "PipelinePath": "pipelines"
+  },
+  "DBDriverName": "mysql",
+  "ARCHIVE_CONFIG_LOG_FILE_NAME": "main.log",
+  "ARCHIVE_CONFIG_LOG_PATH_PREFIX": "/artifacts",
+  "InitConnectionTimeout": "6m",
+  "DEFAULTPIPELINERUNNERSERVICEACCOUNT": "pipeline-runner",
+  "CacheEnabled": "true",
+  "CRON_SCHEDULE_TIMEZONE": "UTC",
+  "CACHE_IMAGE": "mirror.gcr.io/library/alpine:3.23.8@sha256:469c9ea410b9215eaee7976ba6c0639039b444be8e5d638f7abbada189971eb2",
+  "CACHE_NODE_RESTRICTIONS": "false",
   "plugins": {
     "mlflow": {
       "endpoint": "http://mlflow.mlflow.svc.cluster.local:5000",

@@ -6,17 +6,17 @@ resources:
   - ../../common/knative/knative-serving/overlays/gateways
   - ../../applications/pipeline/overlays
 
-# configMapGenerator:
-#   - name: kfp-mlflow-plugin-config
-#     namespace: kubeflow
-#     files:
-#       - config.json
+configMapGenerator:
+  - name: kfp-mlflow-plugin-config
+    namespace: kubeflow
+    files:
+      - config.json
 
-# patches:
-#   - path: mlflow-plugin-patch.yaml
-#     target:
-#       group: apps
-#       version: v1
-#       kind: Deployment
-#       name: ml-pipeline
-#       namespace: kubeflow
+patches:
+  - path: mlflow-plugin-patch.yaml
+    target:
+      group: apps
+      version: v1
+      kind: Deployment
+      name: ml-pipeline
+      namespace: kubeflow
