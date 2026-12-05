@@ -5,9 +5,11 @@ metadata:
   namespace: mlflow
 spec:
   parentRefs:
-    - name: eg
-      namespace: envoy-gateway-system
+    - kind: Gateway
+      group: gateway.networking.k8s.io
+      name: eg
       sectionName: https
+      namespace: envoy-gateway-system
   hostnames:
     - mlflow.local
   rules:
@@ -16,5 +18,8 @@ spec:
             type: PathPrefix
             value: /
       backendRefs:
-        - name: mlflow
+        - kind: Service
+          name: mlflow
           port: 5000
+          group: ""
+          weight: 1
