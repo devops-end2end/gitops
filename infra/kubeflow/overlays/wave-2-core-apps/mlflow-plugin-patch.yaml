@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ml-pipeline
+  namespace: kubeflow
+spec:
+  template:
+    spec:
+      containers:
+        - name: ml-pipeline-api-server
+          volumeMounts:
+            - name: kfp-mlflow-plugin-config
+              mountPath: /config/config.json
+              subPath: config.json
+              readOnly: true
+      volumes:
+        - name: kfp-mlflow-plugin-config
+          configMap:
+            name: kfp-mlflow-plugin-config
+            items:
+              - key: config.json
+                path: config.json
