@@ -1,0 +1,16 @@
+{
+  "plugins": {
+    "mlflow": {
+      "endpoint": "http://mlflow.mlflow.svc.cluster.local:5000",
+      "timeout": "30s",
+      "settings": {
+        "authType": "none",
+        "workspacesEnabled": false,
+        "defaultExperimentName": "KFP-Default",
+        "injectUserEnvVars": true,
+        "mlflowBaseURL": "https://mlflow.local",
+        "kfpBaseURL": "https://kubeflow.local"
+      }
+    }
+  }
+}
