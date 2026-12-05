@@ -1,0 +1,57 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: mlflow-bucket-init
+  namespace: mlflow
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+spec:
+  backoffLimit: 3
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: create-bucket
+          image: ghcr.io/mlflow/mlflow:v3.18.0-full
+          imagePullPolicy: IfNotPresent
+          command:
+            - python
+            - -c
+          args:
+            - |
+              import boto3
+              import os
+              import time
+
+              s3 = boto3.client(
+                  "s3",
+                  endpoint_url=os.environ["MLFLOW_S3_ENDPOINT_URL"],
+                  region_name="us-east-1",
+              )
+
+              for attempt in range(60):
+                  try:
+                      buckets = s3.list_buckets()["Buckets"]
+                      if not any(b["Name"] == "mlflow" for b in buckets):
+                          s3.create_bucket(Bucket="mlflow")
+                      print("MLflow bucket is ready")
+                      break
+                  except Exception:
+                      if attempt == 59:
+                          raise
+                      time.sleep(5)
+          env:
+            - name: MLFLOW_S3_ENDPOINT_URL
+              value: http://rustfs-svc.mlflow.svc.cluster.local:9000
+            - name: AWS_ACCESS_KEY_ID
+              valueFrom:
+                secretKeyRef:
+                  name: rustfs-credentials
+                  key: RUSTFS_ACCESS_KEY
+            - name: AWS_SECRET_ACCESS_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: rustfs-credentials
+                  key: RUSTFS_SECRET_KEY
+            - name: AWS_DEFAULT_REGION
+              value: us-east-1

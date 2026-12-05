@@ -5,3 +5,4 @@ resources:
   - namespace.yaml
   - rustfs/application.yaml
   - postgres
+  - tracking

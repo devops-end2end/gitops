@@ -21,3 +21,17 @@ spec:
     syncOptions:
       - CreateNamespace=true
       - ServerSideApply=true
+      - RespectIgnoreDifferences=true
+  ignoreDifferences:
+    - group: apps
+      kind: StatefulSet
+      name: kubeflow-trainer-admin
+      jsonPointers:
+        - /rules
+    - group: apps
+      kind: StatefulSet
+      name: postgresql
+      namespace: mlflow
+      jsonPointers:
+        - /spec/volumeClaimTemplates/0/apiVersion
+        - /spec/volumeClaimTemplates/0/kind
