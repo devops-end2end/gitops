@@ -5,6 +5,7 @@ resources:
   - ../../applications/dashboard/overlays/istio
   - ../../common/knative/knative-serving/overlays/gateways
   - ../../applications/pipeline/overlays
+  - ./rustfs-es.yaml
 
 configMapGenerator:
   - name: kfp-mlflow-plugin-config
