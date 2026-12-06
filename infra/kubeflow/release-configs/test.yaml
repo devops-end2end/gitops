@@ -137,6 +137,11 @@ spec:
       name: webhook.serving.knative.dev
       jsonPointers:
         - /webhooks/0/rules
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: kubeflow-katib-admin
+      jsonPointers:
+        - /rules
 ---
 apiVersion: argoproj.io/v1alpha1
 kind: Application
@@ -191,10 +196,5 @@ spec:
     - group: rbac.authorization.k8s.io
       kind: ClusterRole
       name: kubeflow-workspaces-view
-      jsonPointers:
-        - /rules
-    - group: rbac.authorization.k8s.io
-      kind: ClusterRole
-      name: kubeflow-katib-admin
       jsonPointers:
         - /rules
