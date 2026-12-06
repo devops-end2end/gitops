@@ -10,6 +10,7 @@ spec:
           env:
             - name: OBJECTSTORECONFIG_BUCKETNAME
               value: kfp-artifacts
+              valueFrom: null
             - name: OBJECTSTORECONFIG_HOST
               value: rustfs-svc.mlflow.svc.cluster.local
             - name: OBJECTSTORECONFIG_ACCESSKEY
