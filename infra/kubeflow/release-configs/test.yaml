@@ -193,3 +193,8 @@ spec:
       name: kubeflow-workspaces-view
       jsonPointers:
         - /rules
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: kubeflow-katib-admin
+      jsonPointers:
+        - /rules
