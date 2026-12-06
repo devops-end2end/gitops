@@ -6,6 +6,7 @@ resources:
   - ../../common/knative/knative-serving/overlays/gateways
   - ../../applications/pipeline/overlays
   - ./rustfs-es.yaml
+  - ../../applications/katib/upstream/installs/katib-with-kubeflow
 
 configMapGenerator:
   - name: kfp-mlflow-plugin-config
