@@ -1,0 +1,190 @@
+# MLOps Platform
+
+For a modern MLOps learning environment, I'd aim to cover the **complete machine learning lifecycle**, not just install every project in the Kubeflow ecosystem.
+
+The goal is to be able to take raw data, develop and train a model, track experiments, register the model, deploy it, monitor it, and eventually retrain it.
+
+You already have a substantial foundation. I'd build on that rather than introduce another collection of overlapping platforms.
+
+# **1. The target MLOps architecture**
+
+![alt text](image1.png)
+
+
+# **2. Components**
+
+## **A. Platform and infrastructure**
+
+| Component               | Technology                | Purpose                              |
+| ----------------------- | ------------------------- | ------------------------------------ |
+| Container orchestration | EKS Anywhere              | Kubernetes platform                  |
+| GitOps                  | Argo CD                   | Declarative deployment               |
+| Networking              | Cilium                    | CNI, network policies, observability |
+| Service mesh            | Istio                     | Service-to-service communication     |
+| Ingress                 | Envoy Gateway             | External access and routing          |
+| Secrets                 | External Secrets Operator | Secret management                    |
+| Storage                 | Rancher local-path        | Persistent volumes                   |
+
+
+## **B. Data management**
+
+This is one area worth developing further.
+
+| Component       | Technology         | Purpose                         |
+| --------------- | ------------------ | ------------------------------- |
+| Data versioning | DVC                | Version datasets alongside code |
+| Data validation | Great Expectations | Validate data quality           |
+| Feature store   | Feast              | Manage reusable ML features     |
+| Object storage  | RustFS / SeaweedFS | Store datasets and artifacts    |
+
+My recommendation:
+
+- Start with DVC.
+- Add Great Expectations.
+- Explore Feast afterward.
+
+Feast is particularly useful when you want to understand feature consistency between training and production inference.
+
+## **C. Model development and training**
+
+| Component                   | Technology          | Purpose                    |
+| --------------------------- | ------------------- | -------------------------- |
+| Interactive development     | Kubeflow Workspaces | Developer environments     |
+| Notebook environment        | Jupyter             | Model development          |
+| Pipeline orchestration      | Kubeflow Pipelines  | Reproducible ML workflows  |
+| Distributed training        | Kubeflow Trainer    | Distributed model training |
+| Hyperparameter optimization | Katib               | Automated parameter search |
+
+Katib is useful for optimization algorithms, but isn't necessary for every ML workflow.
+
+## **D. Experiment tracking and model management**
+
+| Component           | Technology            | Purpose                        |
+| ------------------- | --------------------- | ------------------------------ |
+| Experiment tracking | MLflow                | Parameters, metrics, runs      |
+| Model registry      | MLflow Model Registry | Model versions and lifecycle   |
+| Artifact storage    | RustFS                | Model files and artifacts      |
+| Metadata database   | PostgreSQL            | Tracking and registry metadata |
+
+## **E. Model serving**
+
+| Component          | Technology                 | Purpose                    |
+| ------------------ | -------------------------- | -------------------------- |
+| Model serving      | KServe                     | Deploy inference workloads |
+| Inference runtimes | MLflow / XGBoost / PyTorch | Execute model inference    |
+| Traffic management | Istio / Envoy Gateway      | Route inference traffic    |
+| Autoscaling        | KServe / Knative           | Scale inference workloads  |
+
+## **F. Observability and model monitoring**
+
+| Component        | Technology    | Purpose                          |
+| ---------------- | ------------- | -------------------------------- |
+| Metrics          | Prometheus    | Infrastructure and model metrics |
+| Dashboards       | Grafana       | Visualization                    |
+| Tracing          | OpenTelemetry | Request tracing                  |
+| Model monitoring | Evidently     | Data and prediction drift        |
+| Alerting         | Alertmanager  | Operational alerts               |
+
+There are two distinct monitoring concerns:
+
+**Infrastructure monitoring**
+
+- Pod health.
+- CPU and memory.
+- GPU utilization.
+- Inference latency.
+- Request throughput.
+- Error rates.
+
+**ML monitoring**
+
+- Feature distribution changes.
+- Prediction distribution changes.
+- Data drift.
+- Model performance degradation.
+- Ground-truth feedback.
+
+## **G. CI/CD and model delivery**
+
+| Component           | Technology     | Purpose                             |
+| ------------------- | -------------- | ----------------------------------- |
+| CI                  | GitHub Actions | Build and test                      |
+| Container registry  | Harbor         | Store training and inference images |
+| Image security      | Cosign         | Sign container images               |
+| Pipeline validation | KFP            | Validate training workflows         |
+| Model promotion     | MLflow         | Manage model versions               |
+
+The distinction is important:
+
+- Argo CD deploys the platform and applications.
+- Kubeflow Pipelines executes ML workflows.
+- MLflow manages model lifecycle metadata.
+- KServe deploys models for inference.
+
+# **3. Prioritizaiton Order**
+
+I wouldn't install everything at once. Here's the order I'd follow.
+
+## **Recommended implementation roadmap**
+
+1. **Complete the Kubeflow foundation**
+   - Kubeflow Pipelines
+   - Trainer
+   - Katib
+   - KServe
+   - MLflow integration
+2. **Build the data management layer**
+   - DVC
+   - Great Expectations
+   - Dataset versioning and validation
+3. **Build an end-to-end training workflow**
+   - Data ingestion
+   - Data validation
+   - Model training
+   - Hyperparameter tuning
+   - Experiment tracking
+   - Model registration
+4. **Implement model deployment**
+   - MLflow model registration
+   - KServe deployment
+   - Inference endpoint
+   - Canary rollout
+5. **Implement model observability**
+   - Prometheus
+   - Grafana
+   - Evidently
+   - Drift detection and alerting
+6. **Add advanced capabilities**
+   - Feast feature store
+   - Distributed GPU training
+   - Model performance feedback loops
+   - Automated retraining
+   - Model promotion policies
+
+# **4. The end-to-end project I'd build**
+
+Ultimately, I'd judge the lab by whether it can execute this workflow:
+
+```mermaid
+flowchart TD
+    A["Versioned Dataset - DVC"] --> B["Data Validation - Great Expectations"]
+    B --> C["Kubeflow Pipeline"]
+    C --> D["Katib Hyperparameter Tuning"]
+    D --> E["Kubeflow Trainer"]
+    E --> F["MLflow Tracking"]
+    F --> G["MLflow Model Registry"]
+    G --> H["KServe Deployment"]
+    H --> I["Inference API"]
+    I --> J["Prometheus / Grafana"]
+    I --> K["Evidently - Drift Detection"]
+    K --> L["Retraining Trigger"]
+    L --> C
+```
+
+## Learning Path
+Learn how to promote a model from an experimental run into a registered model version, with validation before deployment.
+- Real-time inference.
+- Canary deployments.
+- Model version switching.
+- Scale-to-zero.
+- GPU-backed inference.
