@@ -16,7 +16,7 @@ spec:
     - matches:
         - path:
             type: PathPrefix
-            value: /katib
+            value: /
       backendRefs:
         - group: ""
           kind: Service
