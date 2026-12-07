@@ -7,7 +7,7 @@ resources:
   - ../../applications/pipeline/overlays
   - ./rustfs-es.yaml
   - ../../applications/katib/upstream/installs/katib-with-kubeflow
-  - ./httproute.yaml
+  # - ./httproute.yaml  NOT WORKING
 
 configMapGenerator:
   - name: kfp-mlflow-plugin-config
