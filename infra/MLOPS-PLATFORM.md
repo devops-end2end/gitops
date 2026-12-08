@@ -20,65 +20,39 @@ The objective is to build a credible production-style MLOps platform, where each
 
 * Continuous improvement. Production feedback should inform model evaluation, drift detection, retraining, and deployment decisions.
 
-### The lifecycle we're building toward
+### The Production MLOps lifecycle we're building
 
-### Production ML lifecycle
-
-* Data development and management
+* **Data development and management**
 
     Kubeflow Workspaces, JupyterLab, DVC, data validation
 
-* Feature engineering
-
+* **Feature engineering** 
+    
     Reusable transformations, feature definitions, Feast when justified
 
-* Pipeline orchestration
+* **Pipeline orchestration** 
 
     Kubeflow Pipelines, reproducible components, artifact lineage
 
-* Model training and experimentation
+* **Model training and experimentation**
 
     Kubeflow Trainer, Katib, MLflow
 
-* Model governance
+* **Model governance**
 
     MLflow Registry, evaluation, approval and promotion
 
-* Model deployment
+* **Model deployment**
 
     KServe, versioned deployments, canary rollout and rollback
 
-* Production monitoring
+* **Production monitoring**
 
     Metrics, inference quality, drift detection and alerting
 
-* Continuous training
+* **Continuous training**
 
     Triggered retraining, evaluation gates and controlled promotion
-
-### How I'll approach future implementation decisions
-
-For each component, we'll establish:
-
-* What production problem does it solve?
-
-* Where does it fit in the lifecycle?
-
-* What are its inputs, outputs, and dependencies?
-
-* How does it integrate with the existing platform?
-
-* How is it operated, secured, monitored, and recovered?
-
-* What would a real engineering team expect to see in production?
-
-We'll also distinguish between a production architecture and a local lab implementation. The lab can use simplified infrastructure, but it shouldn't teach fundamentally incorrect operational patterns.
-
-For DVC, that means we should design the dataset development and promotion workflow first, including how datasets move from exploration to validated, versioned, pipeline-consumable assets. Then we'll decide exactly where DVC runs and how it integrates with Git, RustFS, Workspaces, and KFP.
-
-That's the direction I'll maintain throughout this project.
-
-
 
 # **1. The target MLOps architecture**
 
