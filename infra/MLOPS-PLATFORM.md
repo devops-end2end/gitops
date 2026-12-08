@@ -4,7 +4,28 @@ For a modern MLOps learning environment, I'd aim to cover the **complete machine
 
 The goal is to be able to take raw data, develop and train a model, track experiments, register the model, deploy it, monitor it, and eventually retrain it.
 
-You already have a substantial foundation. I'd build on that rather than introduce another collection of overlapping platforms.
+The lifecycle we're building toward
+Production ML lifecycle
+Data development and management
+Kubeflow Workspaces, JupyterLab, DVC, data validation
+Feature engineering
+Reusable transformations, feature definitions, Feast when justified
+Pipeline orchestration
+Kubeflow Pipelines, reproducible components, artifact lineage
+Model training and experimentation
+Kubeflow Trainer, Katib, MLflow
+Model governance
+MLflow Registry, evaluation, approval and promotion
+Model deployment
+KServe, versioned deployments, canary rollout and rollback
+Production monitoring
+Metrics, inference quality, drift detection and alerting
+Continuous training
+Triggered retraining, evaluation gates and controlled promotion
+How I'll approach future implementation decisions
+For each component, we'll establish:
+What production problem do
+
 
 # **1. The target MLOps architecture**
 
