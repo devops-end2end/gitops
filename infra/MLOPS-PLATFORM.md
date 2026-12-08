@@ -1,30 +1,83 @@
 # MLOps Platform
 
-For a modern MLOps learning environment, I'd aim to cover the **complete machine learning lifecycle**, not just install every project in the Kubeflow ecosystem.
+**The complete machine learning lifecycle**
 
 The goal is to be able to take raw data, develop and train a model, track experiments, register the model, deploy it, monitor it, and eventually retrain it.
 
-The lifecycle we're building toward
-Production ML lifecycle
-Data development and management
-Kubeflow Workspaces, JupyterLab, DVC, data validation
-Feature engineering
-Reusable transformations, feature definitions, Feast when justified
-Pipeline orchestration
-Kubeflow Pipelines, reproducible components, artifact lineage
-Model training and experimentation
-Kubeflow Trainer, Katib, MLflow
-Model governance
-MLflow Registry, evaluation, approval and promotion
-Model deployment
-KServe, versioned deployments, canary rollout and rollback
-Production monitoring
-Metrics, inference quality, drift detection and alerting
-Continuous training
-Triggered retraining, evaluation gates and controlled promotion
-How I'll approach future implementation decisions
+The objective is to build a credible production-style MLOps platform, where each component has a defined responsibility and participates in an operational lifecycle.
+
+### The principles we'll follow
+
+* Lifecycle before tooling. Define the real workflow first; introduce tools to solve specific problems.
+
+* Reproducibility. Code, datasets, features, training configuration, models, and deployments must be traceable to specific versions.
+
+* Separation of concerns. Development, orchestration, experiment tracking, model registry, serving, and monitoring have distinct responsibilities.
+
+* Automation. Manual experimentation should transition into repeatable, automated pipelines.
+
+* Operational readiness. Include security, access control, observability, failure handling, resource management, and recovery.
+
+* Continuous improvement. Production feedback should inform model evaluation, drift detection, retraining, and deployment decisions.
+
+### The lifecycle we're building toward
+
+### Production ML lifecycle
+
+* Data development and management
+
+    Kubeflow Workspaces, JupyterLab, DVC, data validation
+
+* Feature engineering
+
+    Reusable transformations, feature definitions, Feast when justified
+
+* Pipeline orchestration
+
+    Kubeflow Pipelines, reproducible components, artifact lineage
+
+* Model training and experimentation
+
+    Kubeflow Trainer, Katib, MLflow
+
+* Model governance
+
+    MLflow Registry, evaluation, approval and promotion
+
+* Model deployment
+
+    KServe, versioned deployments, canary rollout and rollback
+
+* Production monitoring
+
+    Metrics, inference quality, drift detection and alerting
+
+* Continuous training
+
+    Triggered retraining, evaluation gates and controlled promotion
+
+### How I'll approach future implementation decisions
+
 For each component, we'll establish:
-What production problem do
+
+* What production problem does it solve?
+
+* Where does it fit in the lifecycle?
+
+* What are its inputs, outputs, and dependencies?
+
+* How does it integrate with the existing platform?
+
+* How is it operated, secured, monitored, and recovered?
+
+* What would a real engineering team expect to see in production?
+
+We'll also distinguish between a production architecture and a local lab implementation. The lab can use simplified infrastructure, but it shouldn't teach fundamentally incorrect operational patterns.
+
+For DVC, that means we should design the dataset development and promotion workflow first, including how datasets move from exploration to validated, versioned, pipeline-consumable assets. Then we'll decide exactly where DVC runs and how it integrates with Git, RustFS, Workspaces, and KFP.
+
+That's the direction I'll maintain throughout this project.
+
 
 
 # **1. The target MLOps architecture**
